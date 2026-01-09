@@ -1,0 +1,53 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.2.5'
+    id 'io.spring.dependency-management' version '1.1.4'
+    id 'com.diffplug.spotless' version '6.25.0'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    sourceCompatibility = '17'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-graphql'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework:spring-webflux'
+    testImplementation 'org.springframework.graphql:spring-graphql-test'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+spotless {
+    java {
+        // Explicitly specify which files to format
+        target fileTree('.') {
+            include '**/*.java'           // Include all .java files
+            exclude '**/build/**'         // Exclude build directory
+            exclude '**/generated/**'     // Exclude generated code
+            exclude '**/bin/**'           // Exclude compiled binaries
+        }
+
+        // Use Google Java Format (the most popular option)
+        googleJavaFormat()
+
+        // Remove unused imports
+        removeUnusedImports()
+
+        // Remove extra whitespace at end of lines
+        trimTrailingWhitespace()
+
+        // Ensure files end with a newline
+        endWithNewline()
+    }
+}

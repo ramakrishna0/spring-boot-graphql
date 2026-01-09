@@ -1,0 +1,11 @@
+query booksQuery {
+    books {
+        name
+        pageCount
+        id
+        author {
+            id
+            firstName
+        }
+    }
+}

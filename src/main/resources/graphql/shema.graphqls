@@ -1,0 +1,18 @@
+type Book {
+    id: ID!,
+    name: String!,
+    pageCount: Int,
+    author: Author,
+}
+
+type Query {
+    books: [Book]
+    bookById(id: ID!): Book
+}
+
+type Author {
+    id: ID!,
+    firstName: String,
+    lastName: String!,
+}
+
